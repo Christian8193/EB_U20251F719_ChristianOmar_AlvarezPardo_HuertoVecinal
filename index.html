@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Huerto Vecinal - Personas con experiencia</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Rectángulo superior: Título y menú de navegación compartido -->
+  <header class="header-principal">
+    <div class="contenedor">
+      <h1 class="titulo-sitio">Huerto vecinal</h1>
+      <nav aria-label="Navegación por segmentos" class="nav-segmentos">
+        <ul class="lista-nav">
+          <li>
+            <a href="index.html" class="tab-segmento activo" aria-current="page">
+              Personas con experiencia
+            </a>
+          </li>
+          <li>
+            <a href="PersonasPocaExperencia.html" class="tab-segmento">
+              Personas sin experiencia
+            </a>
+          </li>
+          <li>
+            <a href="PersonasPocaDisponibilidad.html" class="tab-segmento">
+              Personas con poca disponibilidad
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor contenido-principal">
+    
+    <!-- Bienvenida -->
+    <section class="seccion-bienvenida" aria-labelledby="titulo-bienvenida">
+      <h2 id="titulo-bienvenida">Bienvenido Christian</h2>
+      <p>
+        Como miembro con experiencia en trabajo grupal, aquí puedes coordinar jornadas de cultivo, asignar equipamiento técnico y supervisar el estado de las parcelas comunitarias.
+      </p>
+    </section>
+
+    <!-- Bloque central: Registro grupal (izq > 50%) y Anotaciones (der < 50%) -->
+    <div class="grid-trabajo-grupal">
+      
+      <!-- Recuadro izquierdo: Registro grupal -->
+      <section class="tarjeta tarjeta-registro" aria-labelledby="titulo-registro">
+        <h2 id="titulo-registro" class="titulo-tarjeta">Registro grupal</h2>
+        
+        <form id="form-registro-grupal" class="formulario-registro">
+          
+          <!-- Sub-rectángulo dividido en 2: Participantes y Herramientas -->
+          <div class="subrecuadro-dividido">
+            
+            <!-- Mitad 1: Participantes -->
+            <div class="columna-interna">
+              <label for="input-participantes" class="etiqueta-campo">Participantes:</label>
+              <textarea id="input-participantes" name="participantes" rows="3" required>Christian, Luis, Camila, Mateo</textarea>
+            </div>
+
+            <!-- Mitad 2: Herramientas a usar + Por qué me lo sugieres -->
+            <div class="columna-interna">
+              <label for="input-herramientas" class="etiqueta-campo">Herramientas a usar:</label>
+              <input type="text" id="input-herramientas" name="herramientas" value="Pala de punta, azada y tijeras de podar" required>
+              
+              <details class="sugerencia-box">
+                <summary class="btn-sugerencia">¿Por qué me lo sugieres?</summary>
+                <p class="texto-sugerencia">
+                  Para la preparación profunda de bancales y poda de mantenimiento en grupo, este equipo optimiza el esfuerzo físico y evita cuellos de botella entre turnos.
+                </p>
+              </details>
+            </div>
+
+          </div>
+
+          <!-- Sub-rectángulo inferior: Fecha, lugar y hora -->
+          <div class="subrecuadro-logistica">
+            <h3 class="subtitulo-logistica">Logística de la jornada</h3>
+            <div class="grid-logistica">
+              <div class="campo-grupo">
+                <label for="input-fecha" class="etiqueta-campo">Fecha:</label>
+                <input type="date" id="input-fecha" name="fecha" value="2026-12-19" required>
+              </div>
+              <div class="campo-grupo">
+                <label for="input-lugar" class="etiqueta-campo">Lugar:</label>
+                <input type="text" id="input-lugar" name="lugar" value="Parcela Norte - Bancales 1 al 4" required>
+              </div>
+              <div class="campo-grupo">
+                <label for="input-hora" class="etiqueta-campo">Hora:</label>
+                <input type="text" id="input-hora" name="hora" value="09:00 - 13:00" required>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primario">Guardar planificación grupal</button>
+          <p id="mensaje-confirmacion" class="mensaje-estado" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <!-- Recuadro derecho (< 50%): Anotaciones -->
+      <aside class="tarjeta tarjeta-anotaciones" aria-labelledby="titulo-anotaciones">
+        <h2 id="titulo-anotaciones" class="titulo-tarjeta">Anotaciones:</h2>
+        
+        <div class="lista-anotaciones">
+          <article class="nota-vecino">
+            <h3 class="autor-nota">Luis dijo:</h3>
+            <p>
+              "Dejé el compostaje aireado en el sector este. Recomiendo revisar la humedad del sustrato antes de trasplantar los plantines de tomate."
+            </p>
+          </article>
+
+          <article class="nota-vecino">
+            <h3 class="autor-nota">Camila dijo:</h3>
+            <p>
+              "Afilé las tijeras de poda y guardé el abono orgánico en el cobertizo principal. Nos falta revisar el sistema de riego por goteo."
+            </p>
+          </article>
+        </div>
+      </aside>
+
+    </div>
+
+    <!-- Barra de búsqueda fuera de los rectángulos -->
+    <section class="seccion-busqueda" aria-label="Búsqueda de herramientas">
+      <label for="buscador-herramientas" class="etiqueta-busqueda">
+        Búsqueda de herramientas ocupadas o disponibles:
+      </label>
+      <input 
+        type="search" 
+        id="buscador-herramientas" 
+        class="input-busqueda" 
+        placeholder="Buscar por vecino, herramienta u horario (ej. pala, Camila, 10:00)..."
+      >
+    </section>
+
+    <!-- Recuadro: Herramientas ocupadas (máximo 6 ejemplos) -->
+    <section class="tarjeta seccion-herramientas" aria-labelledby="titulo-herramientas-ocupadas">
+      <h2 id="titulo-herramientas-ocupadas" class="titulo-tarjeta">Herramientas ocupadas:</h2>
+      <ul id="lista-herramientas-ocupadas" class="lista-ocupadas">
+        <li class="item-herramienta">
+          <strong>Luis tiene la pala:</strong> <span>Tiempo establecido: 10:00 - 13:00</span>
+        </li>
+        <li class="item-herramienta">
+          <strong>Camila tiene las tijeras de podar:</strong> <span>Tiempo establecido: 09:30 - 11:30</span>
+        </li>
+        <li class="item-herramienta">
+          <strong>Mateo tiene la carretilla:</strong> <span>Tiempo establecido: 10:00 - 12:00</span>
+        </li>
+        <li class="item-herramienta">
+          <strong>Christian tiene la azada:</strong> <span>Tiempo establecido: 09:00 - 11:00</span>
+        </li>
+        <li class="item-herramienta">
+          <strong>Elena tiene el rastrillo metálico:</strong> <span>Tiempo establecido: 11:00 - 13:00</span>
+        </li>
+        <li class="item-herramienta">
+          <strong>Sofía tiene la regadera de 10L:</strong> <span>Tiempo establecido: 11:30 - 13:00</span>
+        </li>
+      </ul>
+      <p id="sin-resultados-busqueda" class="mensaje-vacio" hidden>
+        No se encontraron herramientas o vecinos que coincidan con tu búsqueda.
+      </p>
+    </section>
+
+    <!-- Apartado inferior: Plantas comunes -->
+    <section class="tarjeta seccion-plantas" aria-labelledby="titulo-plantas">
+      <h2 id="titulo-plantas" class="titulo-tarjeta">Plantas comunes:</h2>
+      <div class="grid-plantas">
+        
+        <article class="card-planta">
+          <h3 class="tipo-planta">Tomate Cherry (Hortaliza de fruto)</h3>
+          <p class="descripcion-planta">
+            Planta trepadora de crecimiento indeterminado que requiere entutorado, poda de chupones y exposición solar directa de al menos 6 horas diarias.
+          </p>
+          <div class="sugerencia-planta">
+            <strong>¿Por qué me lo sugieres?:</strong>
+            <p>
+              Su manejo técnico (poda y guiado) aprovecha la experiencia del grupo y ofrece cosechas escalonadas de alto rendimiento para repartir entre todos.
+            </p>
+          </div>
+        </article>
+
+        <article class="card-planta">
+          <h3 class="tipo-planta">Albahaca Genovesa (Aromática)</h3>
+          <p class="descripcion-planta">
+            Hierba anual de hoja ancha que prospera en suelos bien drenados y húmedos; requiere despunte regular de flores para prolongar su producción foliar.
+          </p>
+          <div class="sugerencia-planta">
+            <strong>¿Por qué me lo sugieres?:</strong>
+            <p>
+              Actúa como cultivo asociado ideal junto al tomate, repeliendo plagas de forma natural y optimizando el espacio de los bancales.
+            </p>
+          </div>
+        </article>
+
+        <article class="card-planta">
+          <h3 class="tipo-planta">Acelga Arcoíris (Hortaliza de hoja)</h3>
+          <p class="descripcion-planta">
+            Cultivo resistente a variaciones climáticas que permite cosechar pencas externas continuamente sin arrancar la raíz principal.
+          </p>
+          <div class="sugerencia-planta">
+            <strong>¿Por qué me lo sugieres?:</strong>
+            <p>
+              Garantiza producción constante durante todo el año y tolera bien el trabajo rotativo de distintos miembros del equipo.
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer-sitio">
+    <div class="contenedor">
+      <p>Plataforma Comunitaria Huerto Vecinal &mdash; Gestión colaborativa de cultivos.</p>
+    </div>
+  </footer>
+
+  
+  <!-- Botón flotante de IA (Inferior derecha) - Segmento 1: Comparar situación -->
+  <div class="ia-widget-contenedor">
+    <button 
+      type="button" 
+      id="btn-ia-flotante" 
+      class="btn-ia-flotante" 
+      aria-expanded="false" 
+      aria-controls="panel-ia-flotante"
+    >
+      <span class="ia-icono" aria-hidden="true">&#10024;</span>
+      <span>IA: Comparar situación</span>
+    </button>
+
+    <section 
+      id="panel-ia-flotante" 
+      class="panel-ia-flotante" 
+      aria-labelledby="titulo-panel-ia-1" 
+      hidden
+    >
+      <div class="cabecera-panel-ia">
+        <h2 id="titulo-panel-ia-1">IA: Comparador de Situación</h2>
+        <button type="button" id="btn-cerrar-ia" class="btn-cerrar-ia" aria-label="Cerrar panel de IA">&times;</button>
+      </div>
+      <div class="cuerpo-panel-ia">
+        <p class="ia-intro">
+          Analizando los datos actuales de tu jornada grupal (<strong>4 participantes</strong>, <strong>Parcela Norte</strong> y anotaciones de Luis y Camila):
+        </p>
+        <div class="ia-comparativa-box">
+          <h3>Comparativa con jornadas anteriores:</h3>
+          <ul>
+            <li><strong>Herramientas:</strong> El uso de pala de punta y azada coincide con la preparación de diciembre, pero hoy tienen <strong>1 participante extra</strong>; se sugiere sumar una carretilla entre las 10:00 y 12:00.</li>
+            <li><strong>Anotaciones vs. Plan:</strong> Luis advirtió revisar la humedad del compost y Camila el riego por goteo; la situación actual requiere <strong>20 min de inspección hídrica</strong> antes de trasplantar.</li>
+          </ul>
+        </div>
+        <button type="button" id="btn-recalcular-ia" class="btn-secundario-ia">Actualizar comparativa con formulario</button>
+        <p id="resultado-ia-dinamico" class="ia-respuesta-dinamica" aria-live="polite"></p>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

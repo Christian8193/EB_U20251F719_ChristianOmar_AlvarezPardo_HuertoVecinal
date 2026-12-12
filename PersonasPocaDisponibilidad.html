@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Huerto Vecinal - Personas con poca disponibilidad</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Rectángulo superior compartido: Título y menú de 3 segmentos -->
+  <header class="header-principal">
+    <div class="contenedor">
+      <h1 class="titulo-sitio">Huerto vecinal</h1>
+      <nav aria-label="Navegación por segmentos" class="nav-segmentos">
+        <ul class="lista-nav">
+          <li>
+            <a href="index.html" class="tab-segmento">
+              Personas con experiencia
+            </a>
+          </li>
+          <li>
+            <a href="PersonasPocaExperencia.html" class="tab-segmento">
+              Personas sin experiencia
+            </a>
+          </li>
+          <li>
+            <a href="PersonasPocaDisponibilidad.html" class="tab-segmento activo" aria-current="page">
+              Personas con poca disponibilidad
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor contenido-principal">
+
+    <!-- 1. Rectángulo superior horizontal: Asignación de trabajo (dividido en 2 verticalmente) -->
+    <section class="tarjeta seccion-asignacion" aria-labelledby="titulo-asignacion">
+      <h2 id="titulo-asignacion" class="titulo-tarjeta">Asignación de trabajo</h2>
+
+      <div class="grid-asignacion-2col">
+        
+        <!-- Mitad izquierda: Lugar, fecha y tiempo establecido -->
+        <div class="bloque-asignacion">
+          <h3 class="subtitulo-bloque">Lugar, fecha y tiempo establecido</h3>
+          <ul class="lista-datos-asignacion">
+            <li><strong>Lugar:</strong> Bancal Este &mdash; Zona de Aromáticas y Riego Rápido</li>
+            <li><strong>Fecha:</strong> Sábado 19 de diciembre de 2026</li>
+            <li><strong>Tiempo establecido:</strong> 45 minutos (Turno exprés 08:15 - 09:00)</li>
+            <li><strong>Tarea concreta:</strong> Revisión de goteros y cosecha puntual de albahaca</li>
+          </ul>
+        </div>
+
+        <!-- Mitad derecha: Herramientas a usar -->
+        <div class="bloque-asignacion">
+          <h3 class="subtitulo-bloque">Herramientas a usar</h3>
+          <ul class="lista-datos-asignacion">
+            <li><strong>Tijera de cosecha rápida:</strong> Lista y desinfectada en el casillero B-2</li>
+            <li><strong>Regadera ligera de 5L:</strong> Para refuerzo puntual en esquinas secas</li>
+            <li><strong>Canasta recolectora plegable:</strong> Ubicada junto a la entrada principal</li>
+          </ul>
+          <details class="sugerencia-box">
+            <summary class="btn-sugerencia">¿Por qué me lo sugieres?</summary>
+            <p class="texto-sugerencia">
+              Estas herramientas no requieren limpieza pesada al terminar, permitiéndote cumplir tu aporte en menos de 45 minutos sin retrasos.
+            </p>
+          </details>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Bloque inferior de 2 cuadros: Izquierda (> 50% Filtrar trabajo + Mostrar progreso) | Derecha (< 50% Horarios disponibles) -->
+    <div class="grid-inferior-seg3">
+
+      <!-- Cuadro Izquierdo (> 50% ancho): Filtrar el trabajo + Botón Mostrar progreso -->
+      <section class="tarjeta" aria-labelledby="titulo-filtrar-trabajo">
+        <h2 id="titulo-filtrar-trabajo" class="titulo-tarjeta">Filtrar el trabajo</h2>
+
+        <form id="form-filtro-trabajo" class="form-filtros-disp">
+          <div class="grid-campos-filtro">
+            <div class="campo-grupo">
+              <label for="filtro-hora" class="etiqueta-campo">Por hora:</label>
+              <select id="filtro-hora" name="hora" class="select-campo">
+                <option value="todos">Todos los horarios</option>
+                <option value="08:00 - 09:00">08:00 - 09:00 (Mañana temprano)</option>
+                <option value="13:00 - 13:45">13:00 - 13:45 (Mediodía exprés)</option>
+                <option value="18:00 - 19:00">18:00 - 19:00 (Tarde / Riego)</option>
+              </select>
+            </div>
+
+            <div class="campo-grupo">
+              <label for="filtro-lugar" class="etiqueta-campo">Por lugar:</label>
+              <select id="filtro-lugar" name="lugar" class="select-campo">
+                <option value="todos">Todos los lugares</option>
+                <option value="Bancal Este">Bancal Este</option>
+                <option value="Invernadero">Invernadero</option>
+                <option value="Zona Compost">Zona Compost</option>
+              </select>
+            </div>
+
+            <div class="campo-grupo">
+              <label for="filtro-terreno" class="etiqueta-campo">Por terreno:</label>
+              <select id="filtro-terreno" name="terreno" class="select-campo">
+                <option value="todos">Todos los terrenos</option>
+                <option value="Sustrato blando">Sustrato blando</option>
+                <option value="Bancal elevado">Bancal elevado</option>
+                <option value="Tierra húmeda">Tierra húmeda</option>
+              </select>
+            </div>
+          </div>
+
+          <p id="resumen-filtro-activo" class="texto-filtro-info" aria-live="polite">
+            Mostrando turnos breves compatibles con jornadas de 30 a 60 minutos.
+          </p>
+
+          <!-- Botón Mostrar progreso -->
+          <div class="acciones-progreso-disp">
+            <button type="button" id="btn-mostrar-progreso" class="btn-primario" aria-expanded="false" aria-controls="panel-progreso-tiempo">
+              Mostrar progreso
+            </button>
+          </div>
+        </form>
+
+        <!-- Panel desplegable con el avance en ese tiempo -->
+        <div id="panel-progreso-tiempo" class="panel-progreso-oculto" hidden>
+          <h3 class="subtitulo-bloque">Avance logrado en el tiempo asignado:</h3>
+          <div class="resumen-avance-grid">
+            <div class="dato-avance-card">
+              <span class="avance-valor">85%</span>
+              <span class="avance-etiqueta">Meta semanal completada en turnos cortos</span>
+            </div>
+            <div class="dato-avance-card">
+              <span class="avance-valor">3 / 4</span>
+              <span class="avance-etiqueta">Micro-tareas ejecutadas en los últimos 45 min</span>
+            </div>
+          </div>
+          <progress class="barra-progreso" value="85" max="100">85%</progress>
+          <p class="texto-bloque">
+            <strong>Detalle del avance:</strong> En tu bloque de 08:15 a 09:00 se completó el riego por goteo del Bancal Este (100%), la cosecha de aromáticas (100%) y quedó pendiente únicamente el etiquetado de dos surcos (15% restante, estimado en 10 minutos).
+          </p>
+        </div>
+      </section>
+
+      <!-- Cuadro Derecho (< 50% ancho): Horarios disponibles -->
+      <aside class="tarjeta" aria-labelledby="titulo-horarios-disp">
+        <h2 id="titulo-horarios-disp" class="titulo-tarjeta">Horarios disponibles</h2>
+
+        <ul id="lista-horarios-disponibles" class="lista-horarios-disp">
+          <li class="item-horario" data-hora="08:00 - 09:00" data-lugar="Bancal Este" data-terreno="Bancal elevado">
+            <strong class="horario-franja">08:00 - 09:00 (60 min)</strong>
+            <span><strong>Lugar:</strong> Bancal Este &bull; <strong>Terreno:</strong> Bancal elevado</span>
+            <span class="tarea-breve">Tarea: Riego rápido y revisión de brotes</span>
+          </li>
+
+          <li class="item-horario" data-hora="13:00 - 13:45" data-lugar="Invernadero" data-terreno="Sustrato blando">
+            <strong class="horario-franja">13:00 - 13:45 (45 min)</strong>
+            <span><strong>Lugar:</strong> Invernadero &bull; <strong>Terreno:</strong> Sustrato blando</span>
+            <span class="tarea-breve">Tarea: Trasplante de almácigos listos</span>
+          </li>
+
+          <li class="item-horario" data-hora="18:00 - 19:00" data-lugar="Zona Compost" data-terreno="Tierra húmeda">
+            <strong class="horario-franja">18:00 - 19:00 (60 min)</strong>
+            <span><strong>Lugar:</strong> Zona Compost &bull; <strong>Terreno:</strong> Tierra húmeda</span>
+            <span class="tarea-breve">Tarea: Aireado rápido y aporte de materia seca</span>
+          </li>
+
+          <li class="item-horario" data-hora="18:00 - 19:00" data-lugar="Bancal Este" data-terreno="Bancal elevado">
+            <strong class="horario-franja">18:30 - 19:00 (30 min)</strong>
+            <span><strong>Lugar:</strong> Bancal Este &bull; <strong>Terreno:</strong> Bancal elevado</span>
+            <span class="tarea-breve">Tarea: Cosecha exprés de hojas verdes</span>
+          </li>
+        </ul>
+        <p id="sin-horarios-filtro" class="mensaje-vacio" hidden>
+          No hay horarios disponibles con esa combinación exacta. Prueba seleccionando "Todos".
+        </p>
+      </aside>
+
+    </div>
+
+  </main>
+
+  <footer class="footer-sitio">
+    <div class="contenedor">
+      <p>Plataforma Comunitaria Huerto Vecinal &mdash; Turnos flexibles y micro-tareas.</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

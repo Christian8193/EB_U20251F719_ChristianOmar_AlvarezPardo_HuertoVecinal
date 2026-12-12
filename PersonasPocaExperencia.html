@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Huerto Vecinal - Personas sin experiencia</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Rectángulo superior compartido: Título y menú de 3 segmentos -->
+  <header class="header-principal">
+    <div class="contenedor">
+      <h1 class="titulo-sitio">Huerto vecinal</h1>
+      <nav aria-label="Navegación por segmentos" class="nav-segmentos">
+        <ul class="lista-nav">
+          <li>
+            <a href="index.html" class="tab-segmento">
+              Personas con experiencia
+            </a>
+          </li>
+          <li>
+            <a href="PersonasPocaExperencia.html" class="tab-segmento activo" aria-current="page">
+              Personas sin experiencia
+            </a>
+          </li>
+          <li>
+            <a href="PersonasPocaDisponibilidad.html" class="tab-segmento">
+              Personas con poca disponibilidad
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor contenido-principal">
+
+    <!-- 2 Recuadros superiores separados por la mitad -->
+    <div class="grid-mitad-seg2">
+
+      <!-- RECUADRO IZQUIERDO: Perfil (con 3 divisiones internas) -->
+      <section class="tarjeta" aria-labelledby="titulo-perfil">
+        <h2 id="titulo-perfil" class="titulo-tarjeta">Perfil:</h2>
+
+        <div class="grid-perfil-3div">
+          
+          <!-- División 1 (Izquierda completa): Anotaciones -->
+          <div class="perfil-col-izq">
+            <h3 class="subtitulo-bloque">Anotaciones</h3>
+            <p class="texto-bloque">
+              "Hoy aprendí a distinguir las hojas buenas de la maleza alrededor de las lechugas. Regué con lluvia suave para no aplastar los brotes nuevos."
+            </p>
+            <details class="sugerencia-box">
+              <summary class="btn-sugerencia">Ver consejo de aprendizaje</summary>
+              <p class="texto-sugerencia">
+                Anota siempre cómo sentiste la humedad de la tierra con tus dedos antes de regar; es la forma más sencilla de no ahogar la planta.
+              </p>
+            </details>
+          </div>
+
+          <!-- Columna Derecha dividida en 2 horizontalmente -->
+          <div class="perfil-col-der">
+            
+            <!-- División 2 (Arriba derecha): Tiempo trabajado -->
+            <div class="perfil-subcaja">
+              <h3 class="subtitulo-bloque">Tiempo trabajado</h3>
+              <p class="dato-destacado">4 horas y 30 minutos</p>
+              <p class="texto-bloque">3 sesiones de iniciación completadas este mes en el Bancal Sur.</p>
+            </div>
+
+            <!-- División 3 (Abajo derecha): Planta favorita -->
+            <div class="perfil-subcaja">
+              <h3 class="subtitulo-bloque">Planta favorita</h3>
+              <p class="dato-destacado">Lechuga Crespa</p>
+              <p class="texto-bloque">
+                Crece rápido, no necesita podas complicadas y permite ver resultados visibles en pocas semanas.
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- RECUADRO DERECHO: Toma en cuenta -->
+      <section class="tarjeta" aria-labelledby="titulo-toma-cuenta">
+        <h2 id="titulo-toma-cuenta" class="titulo-tarjeta">Toma en cuenta:</h2>
+
+        <div class="contenido-toma-cuenta">
+          <div class="bloque-guia">
+            <h3 class="subtitulo-bloque">Herramientas necesarias:</h3>
+            <ul class="lista-simple">
+              <li><strong>Regadera con alcachofa fina:</strong> Evita que el chorro de agua desentierre las semillas.</li>
+              <li><strong>Pala de mano pequeña:</strong> Ligera y fácil de controlar para hacer hoyos poco profundos.</li>
+              <li><strong>Guantes de tela transpirable:</strong> Protegen tus manos manteniendo sensibilidad al tocar los tallos.</li>
+            </ul>
+          </div>
+
+          <div class="bloque-guia">
+            <h3 class="subtitulo-bloque">Cómo realizar:</h3>
+            <ol class="lista-pasos">
+              <li>Toca la tierra a 2 centímetros de profundidad: si sale seca, es momento de regar.</li>
+              <li>Retira con la mano las hierbas pequeñas que crecen lejos del tallo principal.</li>
+              <li>Riega en círculos alrededor de la base sin mojar demasiado las hojas al sol.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Barra de búsqueda de plantas con clasificación múltiple y prevención de errores -->
+    <section class="seccion-busqueda" aria-label="Búsqueda de plantas">
+      <div class="cabecera-busqueda">
+        <label for="buscador-plantas" class="etiqueta-busqueda">
+          Buscar plantas recomendadas para principiantes:
+        </label>
+        
+        <!-- Clasificación múltiple: filtro rápido por categoría -->
+        <div class="filtros-categoria" role="group" aria-label="Filtrar plantas por tipo">
+          <button type="button" class="btn-filtro activo" data-categoria="todas">Todas</button>
+          <button type="button" class="btn-filtro" data-categoria="hoja">De hoja</button>
+          <button type="button" class="btn-filtro" data-categoria="aromatica">Aromáticas</button>
+          <button type="button" class="btn-filtro" data-categoria="raiz">De raíz</button>
+        </div>
+      </div>
+
+      <input 
+        type="search" 
+        id="buscador-plantas" 
+        class="input-busqueda" 
+        placeholder="Escribe el nombre de una planta (ej. Lechuga, Menta, Rabanito)..."
+        aria-describedby="alerta-error-plantas"
+      >
+      <!-- Prevención de errores en vivo -->
+      <p id="alerta-error-plantas" class="alerta-error" role="alert" hidden></p>
+
+      <!-- Resultados de plantas -->
+      <div id="grid-resultados-plantas" class="grid-plantas-busqueda">
+        <article class="card-planta" data-categoria="hoja">
+          <h3 class="tipo-planta">Lechuga Crespa</h3>
+          <p class="descripcion-planta">
+            <strong>Tipo:</strong> Hortaliza de hoja. Muy agradecida, necesita riego ligero cada dos días y sol suave de mañana.
+          </p>
+        </article>
+
+        <article class="card-planta" data-categoria="aromatica">
+          <h3 class="tipo-planta">Menta Hierbabuena</h3>
+          <p class="descripcion-planta">
+            <strong>Tipo:</strong> Aromática. Resistente y fácil de cuidar; ideal para aprender a podar hojas superiores sin dañar la planta.
+          </p>
+        </article>
+
+        <article class="card-planta" data-categoria="raiz">
+          <h3 class="tipo-planta">Rabanito Rojo</h3>
+          <p class="descripcion-planta">
+            <strong>Tipo:</strong> De raíz. Uno de los cultivos más rápidos del huerto: se cosecha en apenas 25 a 30 días.
+          </p>
+        </article>
+
+        <article class="card-planta" data-categoria="hoja">
+          <h3 class="tipo-planta">Espinaca Baby</h3>
+          <p class="descripcion-planta">
+            <strong>Tipo:</strong> Hortaliza de hoja. Tolera bien la semisombra y no requiere conocimientos previos de abonado.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Progreso del trabajo (Visibilidad del estado + Autonomía) -->
+    <section class="tarjeta seccion-progreso" aria-labelledby="titulo-progreso">
+      <div class="cabecera-progreso">
+        <h2 id="titulo-progreso" class="titulo-tarjeta">Progreso de tu trabajo en el bancal:</h2>
+        <span id="porcentaje-progreso" class="badge-progreso" aria-live="polite">60% completado</span>
+      </div>
+
+      <progress id="barra-progreso-trabajo" class="barra-progreso" value="60" max="100">60%</progress>
+
+      <div class="lista-hitos-progreso">
+        <label class="item-check">
+          <input type="checkbox" class="check-tarea" checked>
+          <span>1. Preparación y limpieza superficial del Bancal Sur (Completado)</span>
+        </label>
+        <label class="item-check">
+          <input type="checkbox" class="check-tarea" checked>
+          <span>2. Siembra de plantines de Lechuga Crespa y Rabanito (Completado)</span>
+        </label>
+        <label class="item-check">
+          <input type="checkbox" class="check-tarea" checked>
+          <span>3. Primer riego suave y colocación de cartel identificador (Completado)</span>
+        </label>
+        <label class="item-check">
+          <input type="checkbox" class="check-tarea">
+          <span>4. Revisión semanal de humedad y retiro de hojas secas (Pendiente)</span>
+        </label>
+        <label class="item-check">
+          <input type="checkbox" class="check-tarea">
+          <span>5. Primera cosecha compartida con el grupo (Pendiente)</span>
+        </label>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer-sitio">
+    <div class="contenedor">
+      <p>Plataforma Comunitaria Huerto Vecinal &mdash; Aprendizaje paso a paso.</p>
+    </div>
+  </footer>
+
+  
+  <!-- Botón flotante de IA (Inferior derecha) - Segmento 2: Asistente u orientador -->
+  <div class="ia-widget-contenedor">
+    <button 
+      type="button" 
+      id="btn-ia-flotante" 
+      class="btn-ia-flotante" 
+      aria-expanded="false" 
+      aria-controls="panel-ia-flotante"
+    >
+      <span class="ia-icono" aria-hidden="true">&#127793;</span>
+      <span>IA: Asistente guía</span>
+    </button>
+
+    <section 
+      id="panel-ia-flotante" 
+      class="panel-ia-flotante" 
+      aria-labelledby="titulo-panel-ia-2" 
+      hidden
+    >
+      <div class="cabecera-panel-ia">
+        <h2 id="titulo-panel-ia-2">IA: Tu Asistente Orientador</h2>
+        <button type="button" id="btn-cerrar-ia" class="btn-cerrar-ia" aria-label="Cerrar asistente de IA">&times;</button>
+      </div>
+      <div class="cuerpo-panel-ia">
+        <p class="ia-intro">
+          ¡Hola! Estoy aquí para guiarte paso a paso en tu aprendizaje del huerto. ¿En qué necesitas orientación hoy?
+        </p>
+        <div class="ia-opciones-guia">
+          <button type="button" class="btn-opcion-ia" data-consejo="riego">¿Cómo sé cuánta agua echar sin ahogar la planta?</button>
+          <button type="button" class="btn-opcion-ia" data-consejo="maleza">¿Cómo diferencio una hierba mala de un brote nuevo?</button>
+          <button type="button" class="btn-opcion-ia" data-consejo="siguiente">¿Cuál es mi siguiente paso según mi progreso actual?</button>
+        </div>
+        <div id="respuesta-orientador-ia" class="ia-comparativa-box" aria-live="polite">
+          <p><strong>Consejo rápido:</strong> Introduce tu dedo índice 2 cm en la tierra; si sale limpio y seco, riega suavemente en círculo alrededor del tallo.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
